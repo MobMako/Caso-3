@@ -1,0 +1,67 @@
+//Responsabilidad: Orquestador. Lee el archivo de configuración, instancia todos los buzones, 
+//crea los arreglos de hilos y los inicia con .start()
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+public class Main {
+
+    public static int numEventos = 3;
+    public static void main(String[] args){
+
+        int ni= 1;
+        int nc = 1;
+        int ns = 1;
+        int tam1 = 1;
+        int tam2 = 1;
+        
+
+        int numBase = numEventos/ni;
+
+        Buzon buzonEntradaEventos = new Buzon("Buzon de entrada de eventos", Integer.MAX_VALUE);
+        Buzon buzonAlertas = new Buzon("Buzon de alertas", Integer.MAX_VALUE);
+        Buzon buzonClasificacion = new Buzon("Buzon para clasificacion", tam1);
+        
+        List<Buzon> buzones = new ArrayList<Buzon>();
+        for(int i = 0; i< ns; i++){
+            Buzon buzon = new Buzon("Buzon para consolidacion, servidor " + (i+1),tam2);
+            Despliegue despliegue = new Despliegue(buzon);
+
+            buzones.add(buzon);
+            System.out.println("Servidor de despliegue " + (i+1) + " desplegado");
+            despliegue.start();
+        }
+
+        Clasificador.setBuzonesConsolidacion(buzones);
+
+        for(int i = 0; i<nc; i++){
+            Clasificador clasificador = new Clasificador(buzonClasificacion); 
+            System.out.println("Clasificador " + (i+1) + " desplegado");
+            clasificador.start();
+        }
+
+        Administrador administrador = new Administrador(buzonAlertas, buzonClasificacion);
+        System.out.println("Administrador desplegado");
+        administrador.start();
+
+        BrokerAnalizador broker = new BrokerAnalizador(buzonClasificacion, buzonEntradaEventos, buzonAlertas);
+        System.out.println("Broker desplegado");
+        broker.start();
+
+        SensorIoT.setTipos(ns);        
+
+        for (int i = 1; i<ni; i++){
+            SensorIoT sensor = new SensorIoT(numBase,buzonEntradaEventos);
+            System.out.println("Sensor " + (i) + " desplegado");
+            sensor.start();
+        }
+
+        SensorIoT sensor = new SensorIoT(numBase + numEventos % ni,buzonEntradaEventos);
+        System.out.println("Sensor " + (ni) + " desplegado");
+        sensor.start();
+    }
+
+
+}
+

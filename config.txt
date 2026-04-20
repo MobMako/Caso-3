@@ -1,0 +1,6 @@
+ni = 5
+base_eventos = 10
+nc = 4
+ns = 3
+tam1 = 100
+tam2 = 200
