@@ -1,7 +1,7 @@
 import java.util.LinkedList;
 import java.util.Queue;
 
-public class Buzon extends Thread{
+public class Buzon{
 
     public static final boolean ESPERA_SEMIACTIVA = false;
     public static final boolean ESPERA_PASIVA = true;

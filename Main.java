@@ -1,20 +1,21 @@
-//Responsabilidad: Orquestador. Lee el archivo de configuración, instancia todos los buzones, 
-//crea los arreglos de hilos y los inicia con .start()
-
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 
 public class Main {
-
+    public static String ruta= "config.txt";
     public static int numEventos = 3;
     public static void main(String[] args){
+        ArrayList<Integer> datos = cargar_datos(ruta); 
 
-        int ni= 1;
-        int nc = 1;
-        int ns = 1;
-        int tam1 = 1;
-        int tam2 = 1;
+        int ni= datos.get(0);
+        int nc = datos.get(2);
+        int ns = datos.get(3);;
+        int tam1 = datos.get(4);
+        int tam2 = datos.get(5);
         
 
         int numBase = numEventos/ni;
@@ -62,6 +63,23 @@ public class Main {
         sensor.start();
     }
 
-
+    public static ArrayList<Integer> cargar_datos(String ruta){
+        ArrayList<Integer> parametros= new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(ruta))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                if (linea.contains("=")) {
+                    String[] partes = linea.split("=");
+                    if (partes.length >= 2) {
+                        int valor = Integer.parseInt(partes[1].trim());
+                        parametros.add(valor);
+                    }
+                }
+            }
+        } catch (IOException | NumberFormatException e) {
+            System.err.println("Error al leer el archivo de configuración: " + e.getMessage());
+        }
+        return parametros;
+    }
 }
 

@@ -20,6 +20,7 @@ public class Administrador extends Thread{
             
             System.out.println("Administrador intenta consumir del buzon de alertas");
             Evento evento = buzonAlertas.consumir(Buzon.ESPERA_PASIVA);
+            
             System.out.println("Administrador consumio el " + evento.getNombre());
             if (evento.getNombre().equals(Evento.FIN)){
                 termino = true; 
