@@ -1,5 +1,5 @@
 ni =1
-numEventos =3
+baseEventos =3
 nc =1
 ns =1
 tam1 =1

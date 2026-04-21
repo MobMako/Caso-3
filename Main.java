@@ -7,19 +7,19 @@ import java.util.List;
 
 public class Main {
     public static String ruta= "config.txt";
-    public static int numEventos;
+    public static int baseEventos;
 
     public static void main(String[] args){
         ArrayList<Integer> datos = cargar_datos(ruta); 
 
         int ni= datos.get(0);
-        numEventos = datos.get(1);
+        baseEventos = datos.get(1);
         int nc = datos.get(2);
         int ns = datos.get(3);
         int tam1 = datos.get(4);
         int tam2 = datos.get(5);
         
-        int numBase = numEventos/ni;
+        int eventosPorSensor = baseEventos/ni;
 
         Buzon buzonEntradaEventos = new Buzon("Buzon de entrada de eventos", Integer.MAX_VALUE);
         Buzon buzonAlertas = new Buzon("Buzon de alertas", Integer.MAX_VALUE);
@@ -54,12 +54,12 @@ public class Main {
         SensorIoT.setTipos(ns);        
 
         for (int i = 1; i<ni; i++){
-            SensorIoT sensor = new SensorIoT(numBase,buzonEntradaEventos);
+            SensorIoT sensor = new SensorIoT(eventosPorSensor,buzonEntradaEventos);
             System.out.println("Sensor " + (i) + " desplegado");
             sensor.start();
         }
 
-        SensorIoT sensor = new SensorIoT(numBase + numEventos % ni,buzonEntradaEventos);
+        SensorIoT sensor = new SensorIoT(eventosPorSensor + baseEventos % ni,buzonEntradaEventos);
         System.out.println("Sensor " + (ni) + " desplegado");
         sensor.start();
     }

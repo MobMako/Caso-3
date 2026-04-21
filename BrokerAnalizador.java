@@ -16,7 +16,7 @@ public class BrokerAnalizador extends Thread{
     public void run(){
         Random random = new Random();
         int contador= 1;
-        while(contador <= Main.numEventos){
+        while(contador <= Main.baseEventos){
             Evento consumido = monitorEntradaEventos.consumir(Buzon.ESPERA_PASIVA);
             int verificar = random.nextInt(201);
             System.out.println("[Broker Analizador] consumio: " + consumido.getNombre() + " desde: " + monitorEntradaEventos.getNombre()) ;
