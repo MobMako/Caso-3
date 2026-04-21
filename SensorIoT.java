@@ -38,7 +38,7 @@ public class SensorIoT extends Thread{
                 isWaiting = !buzonEventos.produce(evento, Buzon.ESPERA_SEMIACTIVA);
             }
         }
-        System.out.println("Sensor"+id+" Apagado");
+        System.out.println("[Sensor"+id+"] Apagado");
 
     }
 

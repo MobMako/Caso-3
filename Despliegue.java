@@ -16,15 +16,15 @@ public Despliegue(Buzon MonitorConsolidacion){
                 Evento consumido = monitorConsolidacion.consumir(Buzon.ESPERA_PASIVA);
                 if (consumido == Evento.FIN){
                     Thread.sleep(tiempoProcesamiento);
-                    System.out.println("Termino un despliegue");
+                    System.out.println("Se apago un servidor de despliegue");
                     centinela= false;
                 } else {Thread.sleep(tiempoProcesamiento);}
             }
             catch (InterruptedException e){
                 Thread.currentThread().interrupt();
             }
-            
         }
+
     }
 
 }

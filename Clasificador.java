@@ -25,9 +25,9 @@ public class Clasificador extends Thread{
                 cantidadClasificadores--;
                 if (cantidadClasificadores==0) {
                     for (int i = 0; i < monitoresConsolidacion.size();i++){
-                        System.out.println(""+i);
                         Buzon buzonCorrespondiente = monitoresConsolidacion.get(i);
                         buzonCorrespondiente.produce(Evento.FIN, Buzon.ESPERA_PASIVA);
+                        System.out.println("Un clasificador envio Evento de FIN a Buzon: "+i);
                     }
                 }
 
@@ -39,15 +39,9 @@ public class Clasificador extends Thread{
 
                 
                 int tipo = consumido.getTipo();
-                System.out.println(""+tipo);
                 Buzon buzonCorrespondiente = monitoresConsolidacion.get(tipo-1);
                 buzonCorrespondiente.produce(consumido,Buzon.ESPERA_PASIVA);
-                /*
-                for (int i = 0;i<monitoresConsolidacion.size();i++ ){
-                    Buzon monitor = monitoresConsolidacion.get(i);
-                    monitor.produce(consumido, centinela);
-                }
-                */
+                System.out.println("Un clasificador envio evento de tipo: "+tipo+" Al buzon de despliegue tipo: "+tipo);
             }
         }
     }

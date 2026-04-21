@@ -39,10 +39,11 @@ public class BrokerAnalizador extends Thread{
             contador++;
         }
         boolean isWaiting = !monitorAlertas.produce(Evento.FIN, Buzon.ESPERA_SEMIACTIVA);
-                    while (isWaiting){
-                        Thread.yield();
-                        isWaiting = !monitorAlertas.produce(Evento.FIN, Buzon.ESPERA_SEMIACTIVA);
-                    }
-        System.out.println("Termino el Broker");
+            while (isWaiting){
+                Thread.yield();
+                isWaiting = !monitorAlertas.produce(Evento.FIN, Buzon.ESPERA_SEMIACTIVA);
+            }
+        System.out.println("[Broker Analizador] envio evento FIN a Buzon de Administrador");           
+        System.out.println("[Broker Analizador] Apagado");
     }
 }

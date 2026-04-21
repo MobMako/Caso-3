@@ -29,7 +29,7 @@ public class Buzon{
             
             if (tipoEspera == ESPERA_PASIVA) {
                 try{
-                    System.out.println("["+nombre +"] vacio, consumidor esperando...");
+                    //System.out.println("["+nombre +"] vacio, consumidor esperando...");
                     wait(); // Espera pasiva 
                 }
                 catch (InterruptedException e){
@@ -37,15 +37,15 @@ public class Buzon{
                 }
             } else {
                 //System.out.println("["+nombre +"] vacio, consumidor esperando... (Semiactivo) ");
-                 //Espera semiactiva
-                return Evento.FALSO;
+                 
+                return Evento.FALSO; //Espera semiactiva
             }
         }
 
         Evento eventoConsumido = colaEventos.remove();
 
-        System.out.println("["+nombre + "] Se consumio: "+ eventoConsumido.getNombre() );
-        System.out.println("["+nombre + "] liberado");
+        //System.out.println("["+nombre + "] Se consumio: "+ eventoConsumido.getNombre() );
+        //System.out.println("["+nombre + "] liberado");
         notifyAll(); 
         return eventoConsumido;
     }
@@ -55,7 +55,7 @@ public class Buzon{
 
             if (tipoEspera == ESPERA_PASIVA) {
                 try{
-                    System.out.println("["+nombre + "] lleno, productor esperando...");
+                    //System.out.println("["+nombre + "] lleno, productor esperando...");
                     wait(); // Espera pasiva
                 }
                 catch (InterruptedException e){
@@ -67,9 +67,9 @@ public class Buzon{
             }
         }
         colaEventos.add(evento);
-        System.out.println("["+nombre + "] Se agrego: " + evento.getNombre());
-        System.out.println("["+nombre + "] liberado");
-        notifyAll(); // Wake up waiting consumers 
+        //System.out.println("["+nombre + "] Se agrego: " + evento.getNombre());
+        //System.out.println("["+nombre + "] liberado");
+        notifyAll(); 
         return true;
     }
     
