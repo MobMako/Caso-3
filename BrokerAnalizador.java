@@ -31,7 +31,7 @@ public class BrokerAnalizador extends Thread{
             contador++;
         }
         
-        monitorAlertas.produce(new Evento(Evento.FIN,-1), Buzon.ESPERA_SEMIACTIVA);
+        while (monitorAlertas.produce(evento, Buzon.ESPERA_SEMIACTIVA)){Thread.yield();}
         System.out.println("Termino el Broker");
     }
 }

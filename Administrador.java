@@ -25,6 +25,8 @@ public class Administrador extends Thread{
             if (evento.getNombre().equals(Evento.FIN)){
                 termino = true; 
                 for(int i = 0; i<SensorIoT.getTipos(); i++){
+
+
                     buzonClasificacion.produce(new Evento(Evento.FIN,-1), Buzon.ESPERA_SEMIACTIVA);
                     System.out.println("\nAdministrador envio evento de fin al buzon de clasificadores\n");
                 }
@@ -35,6 +37,8 @@ public class Administrador extends Thread{
                 boolean isInofensivo = (random.nextInt(21)%4) == 0 ;
                 
                 if (isInofensivo){
+                    while (buzonClasificacion.produce(evento, Buzon.ESPERA_SEMIACTIVA)){Thread.yield();}
+
                     buzonClasificacion.produce(evento, Buzon.ESPERA_SEMIACTIVA);
                     System.out.println("\nEl administrador envio el " + evento.getNombre()+" al buzon de clasificadores"+"\n");
                 } else {

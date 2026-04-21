@@ -35,6 +35,8 @@ public class Clasificador extends Thread{
                 
             }
             else{
+
+
                 
                 int tipo = consumido.getTipo();
                 System.out.println(tipo);
