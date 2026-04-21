@@ -20,14 +20,14 @@ public class Clasificador extends Thread{
         boolean centinela = true;
         while(centinela){
             Evento consumido = monitorClasificacion.consumir(Buzon.ESPERA_PASIVA);
-            if (consumido.getNombre().equals(Evento.FIN)){
+            if (consumido == Evento.FIN){
                 centinela = false;
                 cantidadClasificadores--;
                 if (cantidadClasificadores==0) {
                     for (int i = 0; i < monitoresConsolidacion.size();i++){
-                        System.out.println(i);
+                        System.out.println(""+i);
                         Buzon buzonCorrespondiente = monitoresConsolidacion.get(i);
-                        buzonCorrespondiente.produce(new Evento(Evento.FIN,-1), Buzon.ESPERA_PASIVA);
+                        buzonCorrespondiente.produce(Evento.FIN, Buzon.ESPERA_PASIVA);
                     }
                 }
 
@@ -39,7 +39,7 @@ public class Clasificador extends Thread{
 
                 
                 int tipo = consumido.getTipo();
-                System.out.println(tipo);
+                System.out.println(""+tipo);
                 Buzon buzonCorrespondiente = monitoresConsolidacion.get(tipo-1);
                 buzonCorrespondiente.produce(consumido,Buzon.ESPERA_PASIVA);
                 /*

@@ -19,15 +19,21 @@ public class Administrador extends Thread{
         while(!termino) {
             
             System.out.println("Administrador intenta consumir del buzon de alertas");
-            Evento evento = buzonAlertas.consumir(Buzon.ESPERA_PASIVA);
+
+            Evento evento = buzonAlertas.consumir(Buzon.ESPERA_SEMIACTIVA);
+            while (evento == Evento.FALSO){
+                Thread.yield();
+                evento = buzonAlertas.consumir(Buzon.ESPERA_SEMIACTIVA);
+            } 
             
-            System.out.println("Administrador consumio el " + evento.getNombre());
-            if (evento.getNombre().equals(Evento.FIN)){
+            if (evento == Evento.FIN){
                 termino = true; 
                 for(int i = 0; i<SensorIoT.getTipos(); i++){
-
-
-                    buzonClasificacion.produce(new Evento(Evento.FIN,-1), Buzon.ESPERA_SEMIACTIVA);
+                    boolean isWaiting = !buzonClasificacion.produce(Evento.FIN, Buzon.ESPERA_SEMIACTIVA);
+                    while (isWaiting){
+                        Thread.yield();
+                        isWaiting = !buzonClasificacion.produce(Evento.FIN, Buzon.ESPERA_SEMIACTIVA);
+                    }
                     System.out.println("\nAdministrador envio evento de fin al buzon de clasificadores\n");
                 }
                 System.out.println("\nAdministrador TERMINO\n");
@@ -37,9 +43,11 @@ public class Administrador extends Thread{
                 boolean isInofensivo = (random.nextInt(21)%4) == 0 ;
                 
                 if (isInofensivo){
-                    while (buzonClasificacion.produce(evento, Buzon.ESPERA_SEMIACTIVA)){Thread.yield();}
-
-                    buzonClasificacion.produce(evento, Buzon.ESPERA_SEMIACTIVA);
+                    boolean isWaiting = !buzonClasificacion.produce(evento, Buzon.ESPERA_SEMIACTIVA);
+                    while (isWaiting){
+                        Thread.yield();
+                        isWaiting = !buzonClasificacion.produce(evento, Buzon.ESPERA_SEMIACTIVA);
+                    }
                     System.out.println("\nEl administrador envio el " + evento.getNombre()+" al buzon de clasificadores"+"\n");
                 } else {
                     System.out.println("\nEl administrador descarto el " + evento.getNombre()+"\n");

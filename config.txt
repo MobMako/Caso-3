@@ -1,6 +1,6 @@
-ni =5
-base_eventos =10
-nc =4
-ns =3
-tam1 =100
-tam2 =200
+ni =1
+numEventos =3
+nc =1
+ns =1
+tam1 =1
+tam2 =1

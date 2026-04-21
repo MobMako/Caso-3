@@ -36,14 +36,18 @@ public class Buzon{
                     Thread.currentThread().interrupt();
                 }
             } else {
-                System.out.println("["+nombre +"] vacio, consumidor esperando... (Semiactivo) ");
+                //System.out.println("["+nombre +"] vacio, consumidor esperando... (Semiactivo) ");
                  //Espera semiactiva
-                return new Evento("falso",-2);
+                return Evento.FALSO;
             }
         }
+
+        Evento eventoConsumido = colaEventos.remove();
+
+        System.out.println("["+nombre + "] Se consumio: "+ eventoConsumido.getNombre() );
         System.out.println("["+nombre + "] liberado");
         notifyAll(); 
-        return colaEventos.remove();
+        return eventoConsumido;
     }
 
     public synchronized boolean produce(Evento evento, boolean tipoEspera) {
@@ -58,12 +62,12 @@ public class Buzon{
                     Thread.currentThread().interrupt();
                 }
             } else {
-                System.out.println("["+nombre +"] lleno, productor esperando... (Semiactivo)"); 
+                //System.out.println("["+nombre +"] lleno, productor esperando... (Semiactivo)"); 
                 return false; //Espera semiactiva
             }
         }
         colaEventos.add(evento);
-        System.out.println("["+nombre + "] Productor produced: " + evento.getNombre());
+        System.out.println("["+nombre + "] Se agrego: " + evento.getNombre());
         System.out.println("["+nombre + "] liberado");
         notifyAll(); // Wake up waiting consumers 
         return true;

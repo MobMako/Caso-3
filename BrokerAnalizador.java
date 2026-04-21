@@ -19,19 +19,30 @@ public class BrokerAnalizador extends Thread{
         while(contador <= Main.numEventos){
             Evento consumido = monitorEntradaEventos.consumir(Buzon.ESPERA_PASIVA);
             int verificar = random.nextInt(201);
-            System.out.println("Se ha consumido el evento con id: " + consumido.getNombre() + " desde: " + monitorEntradaEventos.getNombre()) ;
+            System.out.println("[Broker Analizador] consumio: " + consumido.getNombre() + " desde: " + monitorEntradaEventos.getNombre()) ;
             if(verificar%8== 0){
-                    monitorAlertas.produce(consumido, Buzon.ESPERA_SEMIACTIVA);
+                    boolean isWaiting = !monitorAlertas.produce(consumido, Buzon.ESPERA_SEMIACTIVA);
+                    while (isWaiting){
+                        Thread.yield();
+                        isWaiting = !monitorAlertas.produce(consumido, Buzon.ESPERA_SEMIACTIVA);
+                    }
                     System.out.println(consumido.getNombre() +" Evento mandado a Buzon de Alertas");
             }
             else{
-                monitorClasificacion.produce(consumido, Buzon.ESPERA_SEMIACTIVA);
+                boolean isWaiting = !monitorClasificacion.produce(consumido, Buzon.ESPERA_SEMIACTIVA);
+                    while (isWaiting){
+                        Thread.yield();
+                        isWaiting = !monitorClasificacion.produce(consumido, Buzon.ESPERA_SEMIACTIVA);
+                    }
                 System.out.println(consumido.getNombre() +" mandado a Buzon de Clasificacion");
             }
             contador++;
         }
-        
-        while (monitorAlertas.produce(evento, Buzon.ESPERA_SEMIACTIVA)){Thread.yield();}
+        boolean isWaiting = !monitorAlertas.produce(Evento.FIN, Buzon.ESPERA_SEMIACTIVA);
+                    while (isWaiting){
+                        Thread.yield();
+                        isWaiting = !monitorAlertas.produce(Evento.FIN, Buzon.ESPERA_SEMIACTIVA);
+                    }
         System.out.println("Termino el Broker");
     }
 }

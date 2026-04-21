@@ -14,7 +14,7 @@ public Despliegue(Buzon MonitorConsolidacion){
             try {
                 
                 Evento consumido = monitorConsolidacion.consumir(Buzon.ESPERA_PASIVA);
-                if (consumido.getNombre().equals(Evento.FIN)){
+                if (consumido == Evento.FIN){
                     Thread.sleep(tiempoProcesamiento);
                     System.out.println("Termino un despliegue");
                     centinela= false;

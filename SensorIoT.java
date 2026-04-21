@@ -31,8 +31,12 @@ public class SensorIoT extends Thread{
         
         for(int i = 1; i <= numEventos; i++){
             Evento evento = generarEvento(i);
-            System.out.println("Sensor"+id+" intentando evento " +evento.getNombre());
-            buzonEventos.produce(evento, Buzon.ESPERA_SEMIACTIVA);
+            System.out.println("[Sensor"+id+"] intentando enviar " +evento.getNombre());
+            boolean isWaiting = !buzonEventos.produce(evento, Buzon.ESPERA_SEMIACTIVA);
+            while (isWaiting){
+                Thread.yield();
+                isWaiting = !buzonEventos.produce(evento, Buzon.ESPERA_SEMIACTIVA);
+            }
         }
         System.out.println("Sensor"+id+" Apagado");
 

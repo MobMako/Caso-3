@@ -7,17 +7,18 @@ import java.util.List;
 
 public class Main {
     public static String ruta= "config.txt";
-    public static int numEventos = 3;
+    public static int numEventos;
+
     public static void main(String[] args){
         ArrayList<Integer> datos = cargar_datos(ruta); 
 
         int ni= datos.get(0);
+        numEventos = datos.get(1);
         int nc = datos.get(2);
-        int ns = datos.get(3);;
+        int ns = datos.get(3);
         int tam1 = datos.get(4);
         int tam2 = datos.get(5);
         
-
         int numBase = numEventos/ni;
 
         Buzon buzonEntradaEventos = new Buzon("Buzon de entrada de eventos", Integer.MAX_VALUE);
